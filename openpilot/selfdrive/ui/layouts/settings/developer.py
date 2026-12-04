@@ -187,10 +187,10 @@ class DeveloperLayout(Widget):
     self._long_maneuver_toggle.action_item.set_state(False)
 
   def _request_onroad_cycle(self):
-    # The toggle takes effect through an onroad cycle (CarParams is fixed for the drive). On Honda the
-    # CarController requests the cycle itself, after it has handed longitudinal control back to the
-    # stock radar it silenced for alpha long; cycling from here first would stop card before the radar
-    # is transmitting again and latch a brake-module fault for the rest of the drive.
+    # The toggle takes effect through an onroad cycle (CarParams is fixed for the drive). On Honda,
+    # cycling mid-drive would restart card while the Bosch radar silenced for alpha long is still
+    # disabled (this opendbc has no deinit/radar handback), latching a brake-module fault, so on Honda
+    # the change is left to take effect at the next ignition.
     if ui_state.CP is not None and ui_state.CP.brand == "honda":
       return
     self._params.put_bool("OnroadCycleRequested", True, block=True)

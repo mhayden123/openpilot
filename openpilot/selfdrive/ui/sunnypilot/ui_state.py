@@ -233,9 +233,8 @@ class UIStateSP:
         self.params.remove("AlphaLongitudinalEnabled")
 
       # Honda enforce-stock-longitudinal is Nidec-only; Bosch selects stock vs. openpilot longitudinal
-      # with the alpha longitudinal toggle. Only cleared offroad: the Bosch CarController watches this
-      # param together with AlphaLongitudinalEnabled and applies a change through an onroad cycle, so
-      # clearing it mid-drive would cycle card without the user touching a toggle.
+      # with the alpha longitudinal toggle. Only cleared offroad so a stale value never changes
+      # CarParams mid-drive (card reads it only at startup).
       if CP.brand == "honda" and CP.flags & HondaFlags.BOSCH and self.is_offroad():
         self.params.remove("HondaEnforceStockLongitudinal")
 

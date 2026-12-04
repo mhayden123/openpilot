@@ -36,10 +36,10 @@ class HondaSettings(BrandSettings):
     self.items = [self.enforce_stock_longitudinal, ]
 
   def _request_onroad_cycle(self):
-    # Bosch (alphaLongitudinalAvailable): the CarController applies the change through an onroad cycle
-    # itself, after handing longitudinal control back to the stock radar; cycling from here first would
-    # stop card before the radar is transmitting again and latch a brake-module fault for the drive.
-    # Nidec has no radar to hand back and no controller-side handling, so the cycle is requested here.
+    # Bosch (alphaLongitudinalAvailable) never shows this toggle (Nidec-only); if it is ever changed
+    # there, skip the mid-drive cycle for the same reason as the alpha long toggle (no radar handback
+    # in this opendbc) and let it apply at the next ignition. Nidec has no radar to hand back, so the
+    # cycle is requested here.
     if ui_state.CP is not None and ui_state.CP.alphaLongitudinalAvailable:
       return
     ui_state.params.put_bool("OnroadCycleRequested", True)

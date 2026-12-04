@@ -182,7 +182,7 @@ class ModularAssistiveDrivingSystem:
           self.events_sp.add(EventNameSP.lkasEnable)
 
     if not self.selfdrive.enabled and self.CP.brand == 'honda':
-      if self.enabled or self.events_sp.contains(EventNameSP.lkasEnable):
+      if self.enabled or self.events_sp.has(EventNameSP.lkasEnable):
         self.events.remove(EventName.belowEngageSpeed)
         self.events.remove(EventName.speedTooLow)
 
