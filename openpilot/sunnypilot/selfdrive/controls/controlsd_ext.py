@@ -46,7 +46,9 @@ class ControlsExt(ModelStateBase):
     if time.monotonic() - self._param_update_time > PARAMS_UPDATE_PERIOD:
       self.blinker_pause_lateral.get_params()
 
-      if self.CP.lateralTuning.which() == 'torque':
+      # civic-dev: every lateral controller uses this (fixed delay with LagdToggle off, else lagd's), not only torque.
+      # Before lagd's first message keep the LagdValueCache read at startup instead of a 0.0 default.
+      if sm.seen["lateralDelay"]:
         self.lat_delay = get_lat_delay(self.params, sm["lateralDelay"].lateralDelay)
 
       self._param_update_time = time.monotonic()
